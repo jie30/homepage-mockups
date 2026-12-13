@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scott's Plumbing Company — Knoxville Plumber | Same-Day Service Since 1977</title>
+<meta name="description" content="Family-owned Knoxville plumber since 1977. Same-day service, 24/7 emergency response, one-year labor warranty. Call (865) 224-3335.">
+<style>
+  :root{
+    --navy:#0b2a4a; --navy2:#103a66; --ink:#16283c; --muted:#5b6b7d;
+    --accent:#f26b1d; --accent-dark:#d9550d; --bg:#f6f8fb; --card:#ffffff;
+    --line:#e3eaf2; --green:#178a4c; --radius:16px;
+    --shadow:0 10px 30px rgba(11,42,74,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .mockup-tag{position:fixed;right:14px;bottom:14px;z-index:60;background:rgba(11,42,74,.92);color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;letter-spacing:.02em;box-shadow:var(--shadow)}
+
+  /* Top bar */
+  .topbar{background:var(--navy);color:#cfe0f2;font-size:13.5px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
+  .topbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#37d67a;margin-right:7px;vertical-align:1px}
+  .topbar a{color:#fff;font-weight:700}
+  .topbar .right{display:flex;gap:18px}
+
+  /* Nav */
+  header.nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;flex:none}
+  .logo-name{font-size:21px;font-weight:800;letter-spacing:-.01em;color:var(--navy);line-height:1.1}
+  .logo-sub{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  nav.links{display:flex;gap:26px;font-size:15px;font-weight:600;color:var(--ink)}
+  nav.links a:hover{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;font-weight:700;font-size:15.5px;padding:13px 22px;border-radius:12px;box-shadow:0 6px 18px rgba(242,107,29,.35);transition:background .15s,transform .15s}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--navy)}
+
+  /* Hero */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 62%,#17548f 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.35),transparent 65%)}
+  .hero .wrap{position:relative;z-index:1;padding:74px 20px 84px;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .hero h1{font-size:52px;line-height:1.08;letter-spacing:-.02em;margin:20px 0 16px;font-weight:800}
+  .hero h1 .hl{color:#ffb27a}
+  .hero p.lead{font-size:19px;color:#d7e6f5;max-width:560px}
+  .hero-ctas{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .hero .btn.ghost:hover{border-color:#fff}
+  .hero-note{margin-top:16px;font-size:14px;color:#b9d2ea}
+  .hero-card{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 24px 50px rgba(3,20,40,.35)}
+  .hero-card h3{font-size:18px;color:var(--navy);margin-bottom:4px}
+  .hero-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--navy)}
+  .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fbfcfe}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+  .hero-card .btn{width:100%;justify-content:center}
+  .form-fine{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+
+  /* Trust strip */
+  .trust{background:#fff;border-bottom:1px solid var(--line)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
+  .trust-item{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left}
+  .trust-item .ic{width:42px;height:42px;border-radius:11px;background:#fff1e8;display:flex;align-items:center;justify-content:center;flex:none}
+  .trust-item b{display:block;font-size:15.5px;color:var(--navy);line-height:1.25}
+  .trust-item span{font-size:13px;color:var(--muted)}
+
+  section{padding:72px 0}
+  .sec-head{max-width:680px;margin:0 auto 42px;text-align:center}
+  .sec-head .kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .sec-head h2{font-size:36px;letter-spacing:-.02em;color:var(--navy);margin:10px 0 12px;line-height:1.15}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .15s,box-shadow .15s}
+  .svc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .svc .ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#eaf2fb,#dbe9f8);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .svc h3{font-size:19px;color:var(--navy);margin-bottom:8px}
+  .svc p{font-size:15px;color:var(--muted)}
+  .svc .more{display:inline-block;margin-top:14px;font-weight:700;font-size:14.5px;color:var(--accent)}
+
+  .emergency{background:linear-gradient(120deg,#b23c06,var(--accent));color:#fff;border-radius:22px;padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;box-shadow:0 18px 40px rgba(217,85,13,.35)}
+  .emergency h2{font-size:30px;letter-spacing:-.01em;line-height:1.2}
+  .emergency p{color:#ffe3d1;margin-top:6px;font-size:16.5px;max-width:560px}
+  .emergency .btn{background:#fff;color:var(--accent-dark);box-shadow:none;font-size:17px;padding:16px 28px}
+
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .why h2{font-size:36px;color:var(--navy);letter-spacing:-.02em;line-height:1.15;margin-bottom:16px}
+  .why p{color:var(--muted);font-size:17px;margin-bottom:14px}
+  .checklist{list-style:none;margin-top:8px}
+  .checklist li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .checklist li:last-child{border-bottom:none}
+  .check{width:24px;height:24px;border-radius:50%;background:#e5f6ec;color:var(--green);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;text-align:center}
+  .stat .num{font-size:44px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1}
+  .stat .num em{font-style:normal;color:var(--accent)}
+  .stat .lbl{margin-top:8px;font-size:14px;color:var(--muted);font-weight:600}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;position:relative}
+  .step .n{font-size:15px;font-weight:800;color:#fff;background:var(--navy);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .step h3{font-size:19px;color:var(--navy);margin-bottom:8px}
+  .step p{font-size:15px;color:var(--muted)}
+
+  .area{background:var(--navy);color:#fff;border-radius:22px;padding:44px;text-align:center}
+  .area h2{font-size:30px;letter-spacing:-.01em}
+  .area p{color:#c4d9ee;margin:12px auto 24px;max-width:600px;font-size:16.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:600}
+
+  footer{background:#071e36;color:#a9c2da;padding:52px 0 30px;font-size:14.5px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+  footer h4{color:#fff;font-size:15px;margin-bottom:14px;letter-spacing:.04em}
+  footer li{list-style:none;padding:4px 0}
+  footer a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#7e9bb8}
+
+  .callbar{display:none}
+  @media(max-width:900px){
+    nav.links{display:none}
+    .logo-name{font-size:17px;white-space:nowrap}
+    .logo-sub{white-space:nowrap}
+    .nav .btn{padding:11px 14px;font-size:14px;white-space:nowrap}
+    .hero .wrap{grid-template-columns:1fr;padding:52px 20px 60px}
+    .hero h1{font-size:38px}
+    .trust .wrap{grid-template-columns:1fr 1fr}
+    .services,.steps{grid-template-columns:1fr}
+    .why{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .topbar .right{display:none}
+    .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px;box-shadow:0 -6px 20px rgba(11,42,74,.12)}
+    .callbar .btn{flex:1;justify-content:center}
+    .callbar .btn.ghost{flex:0 0 auto}
+    body{padding-bottom:72px}
+    .mockup-tag{bottom:84px}
+  }
+</style>
+</head>
+<body>
+<div class="mockup-tag">Homepage mockup · prepared for Scott's Plumbing Company</div>
+<div class="topbar">
+  <div class="wrap">
+    <div><span class="dot"></span>24/7 emergency service — same-day appointments available</div>
+    <div class="right">
+      <span>1-Year Labor Warranty</span>
+      <a href="tel:+18652243335">Call (865) 224-3335</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+      <span>
+        <span class="logo-name">Scott's Plumbing</span><br>
+        <span class="logo-sub">Knoxville · Since 1977</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#how">How It Works</a>
+      <a href="#area">Service Area</a>
+    </nav>
+    <a class="btn" href="tel:+18652243335"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> (865) 224-3335</a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Family-owned in Knoxville since 1977</span>
+      <h1>Fixed today. <span class="hl">Backed for a full year.</span></h1>
+      <p class="lead">For nearly 50 years, Knoxville families have called Scott's when the water won't stop — or won't start. Same-day service, 24/7 emergency response, and a one-year labor warranty on the work we do.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="tel:+18652243335">Call Now — (865) 224-3335</a>
+        <a class="btn ghost" href="#quote">Request Same-Day Service</a>
+      </div>
+      <p class="hero-note">Family-owned since 1977 · Same-day service · 1-year labor warranty</p>
+    </div>
+    <div class="hero-card" id="quote">
+      <h3>Request same-day service</h3>
+      <p>Tell us what's leaking, clogged or cold. We'll call you back to lock in today's visit.</p>
+      <form onsubmit="return false">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="Jane Smith"></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" placeholder="(865) 555-0123"></div>
+        <div class="field"><label for="f-job">What do you need?</label>
+          <select id="f-job">
+            <option>Emergency — water everywhere</option>
+            <option>Clogged drain or sewer backup</option>
+            <option>Water heater problem</option>
+            <option>Leak repair</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Request My Same-Day Visit</button>
+        <p class="form-fine">Prefer to talk? Call <a href="tel:+18652243335" style="font-weight:700;color:var(--accent-dark)">(865) 224-3335</a> — 24/7.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="trust"><div class="wrap"><div class="trust-item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9550d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><b>Same-Day Service</b><span>Call today, fixed today</span></span></div><div class="trust-item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9550d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span><b>1-Year Labor Warranty</b><span>We stand behind our work</span></span></div><div class="trust-item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9550d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span><b>Family-Owned</b><span>Knoxville since 1977</span></span></div><div class="trust-item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9550d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span><b>24/7 Emergency</b><span>Nights, weekends &amp; holidays</span></span></div></div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">What we do</div>
+      <h2>Knoxville plumbing, handled start to finish</h2>
+      <p>From midnight emergencies to planned upgrades — one call, same-day help, work backed for a year.</p>
+    </div>
+    <div class="services">
+      <div class="svc">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#103a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+        <h3>24/7 Emergency Plumbing</h3>
+        <p>Burst pipes, major leaks, sewage backups. We answer around the clock and get same-day help to your door.</p>
+        <a class="more" href="tel:+18652243335">Call now →</a>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#103a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span>
+        <h3>Drain Cleaning</h3>
+        <p>Slow sink, stubborn tub, main-line clog — we clear it properly the first time, not just poke a hole in it.</p>
+        <a class="more" href="#quote">Request same-day service →</a>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#103a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8a2 2 0 0 1 2-2h4V3h4v3h4a2 2 0 0 1 2 2v13"/><path d="M2 21h20"/><path d="M9 21v-6h6v6"/></svg></span>
+        <h3>Sewer Line Service</h3>
+        <p>Inspection, repair and replacement for aging sewer lines — with honest options before you commit to digging.</p>
+        <a class="more" href="#quote">Request same-day service →</a>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#103a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/></svg></span>
+        <h3>Water Heaters</h3>
+        <p>No hot water? We repair and install water heaters sized right for your household, often the same day.</p>
+        <a class="more" href="#quote">Request same-day service →</a>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#103a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M12 3v5"/><path d="M5 21v-4a7 7 0 0 1 14 0v4"/><path d="M3 21h18"/></svg></span>
+        <h3>Leak Detection &amp; Repair</h3>
+        <p>Hidden leaks waste water and wreck floors. We find the source, fix it, and tell you plainly what it costs.</p>
+        <a class="more" href="#quote">Request same-day service →</a>
+      </div>
+      <div class="svc">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#103a66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+        <h3>Fixtures &amp; Repairs</h3>
+        <p>Faucets, toilets, garbage disposals, sump pumps — the everyday fixes, done cleanly and backed by our warranty.</p>
+        <a class="more" href="#quote">Request same-day service →</a>
+      </div>
+    </div>
+
+    <div style="height:34px"></div>
+    <div class="emergency">
+      <div>
+        <h2>Burst pipe at 2 a.m.?</h2>
+        <p>Shut off the main valve if you can, then call us. Emergency crews are on standby 24 hours a day, 7 days a week — and the repair is backed for a full year.</p>
+      </div>
+      <a class="btn" href="tel:+18652243335">Call (865) 224-3335</a>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap why">
+    <div>
+      <div class="kicker" style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Why Scott's</div>
+      <h2 style="margin-top:10px">The family Knoxville has trusted since 1977</h2>
+      <p>We're not a franchise call center. We're a family business that has fixed Knoxville's pipes for nearly fifty years — and when you call, you get neighbors who stand behind their work for a full year.</p>
+      <ul class="checklist"><li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Same-day service</b> — call in the morning, get it fixed today</span></li><li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>One-year labor warranty</b> — if our work fails within a year, we make it right</span></li><li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>24/7 emergency response</b> — nights, weekends and holidays included</span></li><li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Family-owned since 1977</b> — nearly five decades serving Knoxville homes</span></li></ul>
+    </div>
+    <div class="stats"><div class="stat"><div class="num">49<em>+</em></div><div class="lbl">Years serving Knoxville<br>(since 1977)</div></div><div class="stat"><div class="num">Today</div><div class="lbl">Same-day service<br>when you call early</div></div><div class="stat"><div class="num">24<em>/7</em></div><div class="lbl">Emergency response<br>every day of the year</div></div><div class="stat"><div class="num">1-Year</div><div class="lbl">Labor warranty<br>on the work we do</div></div></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">How it works</div>
+      <h2>Fixed in three simple steps</h2>
+      <p>No runaround, no surprise bills. Here's exactly what happens when you call.</p>
+    </div>
+    <div class="steps"><div class="step"><div class="n">1</div><h3>Call or request online</h3><p>Reach us at (865) 224-3335, any hour — or send the short form above and we'll call you back to schedule today's visit.</p></div><div class="step"><div class="n">2</div><h3>Same-day visit, clear options</h3><p>We look at the problem in person and walk you through your options and the price before any work starts.</p></div><div class="step"><div class="n">3</div><h3>Fixed today, backed for a year</h3><p>We do the work cleanly, test everything before we leave, and back the labor for a full year.</p></div></div>
+
+    <div style="height:44px"></div>
+    <div class="area" id="area">
+      <h2>Proudly serving Knoxville &amp; surrounding communities</h2>
+      <p>Based on Dutch Valley Drive in Knoxville — serving homeowners across the greater Knoxville area. Not sure if you're in range? Call and ask; chances are we can help.</p>
+      <div class="chips"><span class="chip">Knoxville</span><span class="chip">Farragut</span><span class="chip">Maryville</span><span class="chip">Oak Ridge</span><span class="chip">Powell</span><span class="chip">Karns</span><span class="chip">Halls</span><span class="chip">Seymour</span><span class="chip">Alcoa</span><span class="chip">Lenoir City</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Scott's Plumbing Company</h4>
+        <p style="max-width:340px">Family-owned Knoxville plumbers since 1977. Same-day service, 24/7 emergency response, and a one-year labor warranty.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#services">Emergency Plumbing</a></li><li><a href="#services">Drain Cleaning</a></li><li><a href="#services">Sewer Line Service</a></li><li><a href="#services">Water Heaters</a></li><li><a href="#services">Leak Repair</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li>Phone: <a href="tel:+18652243335">(865) 224-3335</a></li><li>1924 Dutch Valley Dr<br>Knoxville, TN 37918</li><li>Open 24 hours · 7 days</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Scott's Plumbing Company. All rights reserved.</span>
+      <span>Family-Owned · Same-Day Service · 1-Year Labor Warranty</span>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn" href="tel:+18652243335">Call (865) 224-3335</a>
+  <a class="btn ghost" href="#quote">Same-Day Service</a>
+</div>
+
+</body>
+</html>
